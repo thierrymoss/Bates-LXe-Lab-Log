@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Log</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Lab Log
+  </div>
+  <div class="header-meta" id="live-clock">—</div>
+</header>
+
+<div class="layout">
+  <!-- INPUT PANEL -->
+  <aside class="panel">
+    <div class="panel-header">
+      <div class="panel-title">New Entry</div>
+    </div>
+    <div class="panel-body">
+
+      <div>
+        <label class="field-label">Title</label>
+        <input type="text" id="entry-title" placeholder="Experiment name or subject…" />
+      </div>
+
+      <div>
+        <label class="field-label">Author(s)</label>
+        <input type="text" id="entry-author" placeholder="Name(s) of contributor(s)" required />
+      </div>
+
+      <div>
+        <label class="field-label">Notes</label>
+        <textarea id="entry-body" placeholder="Record observations, measurements, etc…"></textarea>
+      </div>
+
+      <div>
+        <label class="field-label">Images</label>
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="image/*" multiple />
+          <div class="drop-icon">🐙</div>
+          <div class="drop-text"><strong>Click or drag</strong> to attach images</div>
+        </div>
+        <div class="preview-strip" id="preview-strip" style="margin-top:0.6rem"></div>
+      </div>
+
+      <div class="storage-row">
+        <div class="storage-status ready" id="storage-status">Entries will be saved to the Log Entries folder.</div>
+      </div>
+
+      <button class="btn-submit" id="submit-btn">+ Log Entry</button>
+    </div>
+  </aside>
+
+  <!-- FEED -->
+  <main class="feed" id="feed">
+    <div class="feed-header">
+      <div class="feed-header-top">
+        <span class="feed-title">Session Log</span>
+        <span class="entry-count" id="entry-count">0 entries</span>
+      </div>
+      <div class="search-row">
+        <label class="search-label" for="entry-search">Search</label>
+        <input type="search" id="entry-search" placeholder="Search title, author, notes" />
+      </div>
+      <div class="date-filter">
+        <span class="date-filter-label">Date</span>
+        <input type="date" id="filter-from" title="From date" />
+        <span class="date-sep">→</span>
+        <input type="date" id="filter-to" title="To date" />
+        <button class="btn-clear-filter" id="btn-clear-filter">Clear</button>
+        <span class="filter-active-badge" id="filter-badge">Filtered</span>
+      </div>
+    </div>
+    <div class="no-results" id="no-results">No entries match this date range</div>
+    <div class="empty-state" id="empty-state">
+      <div class="empty-grid">
+        <div class="empty-grid-cell"></div><div class="empty-grid-cell"></div><div class="empty-grid-cell"></div>
+        <div class="empty-grid-cell"></div><div class="empty-grid-cell"></div><div class="empty-grid-cell"></div>
+        <div class="empty-grid-cell"></div><div class="empty-grid-cell"></div><div class="empty-grid-cell"></div>
+      </div>
+      No entries yet — begin logging
+    </div>
+  </main>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script src="app.js"></script>
